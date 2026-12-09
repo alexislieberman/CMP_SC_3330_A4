@@ -62,3 +62,37 @@ Verified myself: I ran the JUnit tests in Eclipse for each Part 1 package (model
 
 Changed / rejected: I did not follow Claude's first suggestion to start coding right away, because I first needed help importing the project. I asked it to give only the import steps first. [Add anything else you changed, rejected, or would do differently.]
 
+
+# Group Member 2 AI-Use Disclosure
+
+ Alexis Lieberman (Part 2)
+
+
+## 1. AI tool used
+
+Claude (Anthropic), model Claude Sonnet 5.5, on December 8, 2026.
+
+## 2. How I used it
+
+1. Assistance in Singleton review and implementation
+
+## 3. Prompts I submitted
+
+1. help me write a generic singleton getinstance class in java
+
+## 4. Responses and outputs received
+
+1. Java won't let a static field use a class's type parameter (static T instance doesn't compile), so a truly generic singleton needs a registry keyed by Class<T>.
+*code*
+The JVM doesn't load Holder until getInstance() is first called, and class initialization is guaranteed thread-safe.
+An enum with a single INSTANCE constant is another option. It's also safe against reflection and serialization attacks.
+
+## 5. Reflection
+
+Accepted: 
+
+Verified myself:
+
+Changed / rejected:
+
+
