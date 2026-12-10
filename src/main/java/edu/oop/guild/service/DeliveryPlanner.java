@@ -24,13 +24,6 @@ public class DeliveryPlanner {
 		this.log = Objects.requireNonNull(log, "log cannot be null");
 	}
 	
-	
-	public String apply(DeliveryPlan plan) {
-		if (plan==null)
-			throw new IllegalArgumentException("plan cannot be null");
-		return plan.toString();
-	}
-	
 	public DeliveryPlan plan(DeliveryRequest request) {
 		Objects.requireNonNull(request, "request must not be null");
 
@@ -38,28 +31,19 @@ public class DeliveryPlanner {
 	    if (!courier.canCarry(request)) 
             throw new IllegalStateException(courier.name() + " cannot carry " + request.getWeightKg() + " kg");
         
-	    int price = this.strategy.estimateCoins(request);      
-	    String label = buildLabel(request);
+	    int price = this.strategy.estimateCoins(request);
+	    String symbol = switch (request.getDestinationRealm()) 
+				 {case SKY -> "☁";
+	        	  case UNDERGROUND -> "◆";
+				 };
+		String label = symbol + " "    + request.getPackageType().label()
+				+ " to " + request.getDestinationRealm().displayName() 
+				+ " "    + symbol;
 	    
 	    DeliveryPlan plan = new DeliveryPlan(request, courier, label, price);
 	    plans.add(plan);
 	    log.record(plan.summary());
 	    
 	    return plan;
-	}
-	
-	//code assisted by AI
-	private static String buildLabel(DeliveryRequest request) {
-		 String symbol = switch (request.getDestinationRealm()) 
-				 {case SKY -> "☁";
-	        	  case UNDERGROUND -> "◆";
-				 };
-	    return symbol + " "    + request.getPackageType().label()
-	                  + " to " + request.getDestinationRealm().displayName() 
-	                  + " "    + symbol;
-	}
-	
-	public GuildLog getInstance(){
-		return GuildLog.getInstance();
 	}
 }
