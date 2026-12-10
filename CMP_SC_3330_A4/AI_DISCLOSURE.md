@@ -60,7 +60,7 @@ Accepted: I accepted the setup steps and the generated Part 1 code. I confirmed 
 
 Verified myself: I ran the JUnit tests in Eclipse for each Part 1 package (model, creature, strategy, seal, factory). All of them passed with 0 errors and 0 failures. I also checked git status before committing so that only source files and .gitignore were added.
 
-Changed / rejected: I did not follow Claude's first suggestion to start coding right away, because I first needed help importing the project. I asked it to give only the import steps first. [Add anything else you changed, rejected, or would do differently.]
+Changed / rejected: I did not follow Claude's first suggestion to start coding right away, because I first needed help importing the project. I asked it to give only the import steps first.
 
 
 # Group Member 2 AI-Use Disclosure

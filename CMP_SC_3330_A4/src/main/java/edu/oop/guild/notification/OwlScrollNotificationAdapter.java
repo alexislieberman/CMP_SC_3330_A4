@@ -1,11 +1,10 @@
 package edu.oop.guild.notification;
-
 import java.util.Objects;
 
 import edu.oop.guild.model.DeliveryPlan;
 
 public class OwlScrollNotificationAdapter implements NotificationChannel{
-	public final LegacyOwlScroll legacyScroll;
+	private final LegacyOwlScroll legacyScroll;
 	
 	public OwlScrollNotificationAdapter(LegacyOwlScroll legacyScroll) {
 		this.legacyScroll = Objects.requireNonNull(legacyScroll);

@@ -3,7 +3,6 @@ package edu.oop.guild.notification;
 import java.util.Objects;
 
 public class LegacyOwlScroll{
-	
 	public String dispatchScroll(String realm, String message){
 		if(realm==null || realm.isBlank())
 			throw new IllegalArgumentException("realm cannot be empty");
