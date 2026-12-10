@@ -101,11 +101,12 @@ An enum with a single INSTANCE constant is another option. It's also safe agains
 The pieces
 Function<DeliveryPlan, Object> is a type from java.util.function. It represents a function that takes a DeliveryPlan and returns an Object. It has one method, apply, which actually runs it.
 3. There are two things people usually mean: stopping outsiders from creating more instances, and stopping outsiders from changing the singleton's internal state. You need both.
-1. Block creation and copying
-2. Don't leak the internal state
-3. Optional: thread-safe creation
-Putting it together
+     1. Block creation and copying
+     2. Don't leak the internal state
+     3. Optional: thread-safe creation
+     Putting it together
 4. gave me the code for the DeliveryPlanner buildLabel method and implementation
+5. gave me corrected code to build the label string using packageseal and nativerealm.
 
 ## 5. Reflection
 
