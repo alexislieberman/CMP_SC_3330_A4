@@ -1,5 +1,4 @@
 package edu.oop.guild.model;
-
 import java.util.Objects;
 
 /**

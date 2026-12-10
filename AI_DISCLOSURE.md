@@ -71,14 +71,25 @@ Changed / rejected: I did not follow Claude's first suggestion to start coding r
 ## 1. AI tool used
 
 Claude (Anthropic), model Claude Sonnet 5.5, on December 8, 2026.
+Claude (Anthropic), model Claude Sonnet 5.5, on December 10, 2026.
 
 ## 2. How I used it
 
 1. Assistance in Singleton review and implementation
+2. How to work with functions within testing
+3. how to prevent external modification for a singleton
+4. writing the correct output prompt that was wanted
 
 ## 3. Prompts I submitted
 
 1. help me write a generic singleton getinstance class in java
+2.  assertEquals(expected, getter.apply(planner.plan(request)));
+    } explain getter.apply to me
+3. how to prevent external modification for a singleton
+4. help me write code for this
+[ERROR]   DeliveryPlannerTest.plansSkyDelivery:51 expected: <☁ Snack crate to Sky Kingdom ☁> but was: < >
+[ERROR]   DeliveryPlannerTest.plansSkyDelivery:51 expected: <Nimbus the Cloud Dragon delivers ☁ Snack crate to Sky Kingdom ☁ for 22 coins> but was: <Planned delivery to Sky Kingdom>
+[ERROR]   DeliveryPlannerTest.plansUndergroundDelivery:68 expected: <◆ Ancient artifact to Underground Market ◆> but was: < >
 
 ## 4. Responses and outputs received
 
@@ -86,13 +97,22 @@ Claude (Anthropic), model Claude Sonnet 5.5, on December 8, 2026.
 *code*
 The JVM doesn't load Holder until getInstance() is first called, and class initialization is guaranteed thread-safe.
 An enum with a single INSTANCE constant is another option. It's also safe against reflection and serialization attacks.
+2. getter.apply(...) is just "run this stored piece of code on this object and give me the result."
+The pieces
+Function<DeliveryPlan, Object> is a type from java.util.function. It represents a function that takes a DeliveryPlan and returns an Object. It has one method, apply, which actually runs it.
+3. There are two things people usually mean: stopping outsiders from creating more instances, and stopping outsiders from changing the singleton's internal state. You need both.
+1. Block creation and copying
+2. Don't leak the internal state
+3. Optional: thread-safe creation
+Putting it together
+4. gave me the code for the DeliveryPlanner buildLabel method and implementation
 
 ## 5. Reflection
 
-Accepted: 
+Accepted: buildLabel code, how to protect a singleton arraylist.
 
-Verified myself:
+Verified myself: buildLabel code -- passed the maven test. Made guildlog private static final and made the entries method return an unmodifiable list.
 
-Changed / rejected:
+Changed / rejected: the getInstance class suggestion, the AI did not know the inner workings of the codebase and the getInstance was inaccurate for what was required.
 
 

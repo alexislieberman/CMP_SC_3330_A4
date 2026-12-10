@@ -15,9 +15,9 @@ public abstract class Creature {
     private final RealmType nativeRealm;
 
     protected Creature(String name, int carryingCapacityKg, RealmType nativeRealm) {
-        this.name = Objects.requireNonNull(name, "name must not be null");
+        this.name = Objects.requireNonNull(name, "name cannot be null.");
         this.carryingCapacityKg = carryingCapacityKg;
-        this.nativeRealm = Objects.requireNonNull(nativeRealm, "nativeRealm must not be null");
+        this.nativeRealm = Objects.requireNonNull(nativeRealm, "realm cannot be null");
     }
 
     public String name() {
