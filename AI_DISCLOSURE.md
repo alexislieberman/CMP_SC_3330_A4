@@ -109,10 +109,10 @@ Putting it together
 
 ## 5. Reflection
 
-Accepted: buildLabel code, how to protect a singleton arraylist.
+Accepted: how to protect a singleton arraylist, code to build the label in DeliveryPlanner
 
-Verified myself: buildLabel code -- passed the maven test. Made guildlog private static final and made the entries method return an unmodifiable list.
+Verified myself: Making guildlog private static final and made the entries method return an unmodifiable list. The label built my AI-generated code passed the maven test.
 
-Changed / rejected: the getInstance class suggestion, the AI did not know the inner workings of the codebase and the getInstance was inaccurate for what was required.
+Changed / rejected: the getInstance class suggestion, the AI did not know the inner workings of the codebase and the getInstance was inaccurate for what was required. The LLM also created a "buildLabel" method, which resulted in a lower line coverage and broke the maven verification.
 
 

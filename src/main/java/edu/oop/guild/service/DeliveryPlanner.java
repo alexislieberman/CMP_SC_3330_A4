@@ -9,6 +9,7 @@ import edu.oop.guild.factory.RealmFactory;
 import edu.oop.guild.log.GuildLog;
 import edu.oop.guild.model.DeliveryPlan;
 import edu.oop.guild.model.DeliveryRequest;
+import edu.oop.guild.seal.PackageSeal;
 import edu.oop.guild.strategy.DeliveryCostStrategy;
 
 public class DeliveryPlanner {
@@ -28,18 +29,17 @@ public class DeliveryPlanner {
 		Objects.requireNonNull(request, "request must not be null");
 
 	    Creature courier = factory.createCourier(); 
-	    if (!courier.canCarry(request)) 
+	    if (!courier.canCarry(request))  //check that courier can carry the weight of package
             throw new IllegalStateException(courier.name() + " cannot carry " + request.getWeightKg() + " kg");
         
 	    int price = this.strategy.estimateCoins(request);
-	    String symbol = switch (request.getDestinationRealm()) 
-				 {case SKY -> "☁";
-	        	  case UNDERGROUND -> "◆";
-				 };
-		String label = symbol + " "    + request.getPackageType().label()
-				+ " to " + request.getDestinationRealm().displayName() 
-				+ " "    + symbol;
 	    
+	    // this will result in: "type of package to destination with seal surrounding"
+	    PackageSeal seal = factory.createSeal();
+		String label = seal.apply(request.getPackageType().label()
+		        + " to " + request.getDestinationRealm().displayName()); 
+		
+		
 	    DeliveryPlan plan = new DeliveryPlan(request, courier, label, price);
 	    plans.add(plan);
 	    log.record(plan.summary());
